@@ -5,6 +5,8 @@ import math
 from streamlit.runtime.state.session_state_proxy import SessionStateProxy
 from streamlit.runtime.secrets import Secrets
 
+from src.modules.texte import encoder_winansi
+
 
 class DEVIS_FACTURE(FPDF):
     def __init__(self, session_state: SessionStateProxy, secrets: Secrets):
@@ -40,6 +42,10 @@ class DEVIS_FACTURE(FPDF):
             f"{secrets['assurance_adresse_ville']}"
         )
         self.assurance_couverture = secrets["assurance_couverture_geographique"]
+
+    def normalize_text(self, txt: str) -> str:
+        """Point de passage de tous les textes dans fpdf : gère œ, €, ’, etc."""
+        return encoder_winansi(txt)
 
     def entete(self):
         # Ajouter le logo en haut à droite

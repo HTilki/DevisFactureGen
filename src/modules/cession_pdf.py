@@ -77,11 +77,12 @@ class OverlayCession(FPDF):
     # -- primitives de dessin ------------------------------------------------
     def _ecrire(self, champ: Champ, valeur, decalage=(0.0, 0.0)) -> None:
         """Écrit une valeur dans un champ. Un champ vide ne dessine rien."""
+        # Majuscules avant l'encodage, sinon « œ » ne deviendrait pas « Œ ».
+        if champ.majuscules and valeur:
+            valeur = str(valeur).upper()
         texte = assainir_latin1(valeur)
         if not texte:
             return
-        if champ.majuscules:
-            texte = texte.upper()
 
         dx, dy = decalage
         y = y_fpdf(champ.y + MONTEE + dy)
